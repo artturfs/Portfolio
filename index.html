@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meu Portfólio</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+    </style>
+</head>
+<body>
+<br>
+    <div class="container">
+        <div class="content-wrapper">
+            <div class="contents">
+                <div class="infoPessoais">
+                    <div class="informacoes">
+                        <img
+                            src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_640.png"
+                            alt="Foto de perfil"
+                            class="perfil"
+                        />
+                        <div class="textosInfo">
+                            <h3>Artur Fernandes</h3>
+                            <p>>_ Fullstack Developer</p>
+                        </div>
+                    </div>
+                    <div class="contents-infoPessoais">
+                        <p class="caixas">🌐 Português e Inglês</p>
+                        <p class="caixas"><img src="imagens/sinal-de-localizacao.png" alt="" class="img-icons-info"> Brasil</p>
+                        <p class="caixas">🖥️ Freelancer</p>
+                        <p class="caixas">🎂 16 anos</p>
+                    </div>
+
+                    <div class="buttonsInfo">
+                        <a
+                            href="https://www.linkedin.com/in/artur-fernandes-447844376/"
+                            target="_blank"
+                            ><button class="button1 button"><img src="imagens/linkedin (1).png" class="img-icons-info">  <b>LinkedIn</b></button></a
+                        >
+                        <a href="https://github.com/artturfs" target="_blank"
+                            ><button class="button2 button"><img src="imagens/logotipo-do-github.png" class="img-icons-info">  <b>GitHub</b></button></a
+                        >
+                        <a href="https://wa.me/5585992794627" target="_blank"
+                            ><button class="button3 button"><img src="imagens/icons8-whatsapp-50 (1).png" alt="" class="img-icons-info"> <b>WhatsApp</b></button></a
+                        >
+                    </div>
+                </div>
+
+                <div class="linguagens">
+                    <h4 class="titulo-box">Familiarizado com:</h4>
+                    <div class="contents-linguages">
+                    <p class="caixas-l">
+                        <img
+                        src="imagens/icons8-javascript-48.png"
+                        alt=""
+                        class="img-icons-ling"
+                        />
+                        JavaScript
+                    </p>
+                    <p class="caixas-l">
+                        <img
+                        src="imagens/icons8-html-5-48.png"
+                        alt=""
+                        class="img-icons-ling"
+                        />
+                        HTML5
+                    </p>
+                    <p class="caixas-l">
+                        <img
+                        src="imagens/icons8-css3-48.png"
+                        alt=""
+                        class="img-icons-ling"
+                        />
+                        CSS3
+                    </p>
+                    <p class="caixas-l">
+                        <img
+                        src="imagens/icons8-python-48.png"
+                        alt=""
+                        class="img-icons-ling"
+                        />
+                        Python
+                    </p>
+                    <p class="caixas-l-aprendendo">
+                        <img src="imagens/node-js.png" alt="" class="img-icons-ling" />
+                        NodeJS
+                    </p>
+                    <p class="caixas-l-aprendendo">
+                        <img
+                        src="imagens/icons8-reagir-40.png"
+                        alt=""
+                        class="img-icons-ling"
+                        />
+                        React
+                    </p>
+                    <p class="caixas-l-aprendendo">
+                        <img
+                        src="imagens/icons8-angularjs-48.png"
+                        alt=""
+                        class="img-icons-ling"
+                        />
+                        Angular
+                    </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contents2">
+                <div class="projetos">
+                    <div class="content-experiencia">
+                        <div class="caixas">
+                            <h4>Projetos</h4>
+                            <h3>3+</h3>
+                        </div>
+                        <div class="carrossel-secundario" id="secondaryCarrossel">
+                            <div class="slide-secundario active"><img src="imagens/IMG_5304.PNG"></div>
+                            <div class="slide-secundario"><img src="imagens/Captura de tela 2025-07-26 144137.png"></div>
+                            <div class="slide-secundario"><img src="imagens/Captura de tela 2025-07-26 144229.png"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vamosTrabalharJunto">
+                    <h3 class="titulo-box">Construa o Futuro Comigo.</h3>
+                    <p class="caixas">
+                        Disponível para projetos desafiadores freelas pontuais e parcerias visionárias. Vamos juntos?
+                    </p>
+                    <div class="buttonsInfo">
+                        <a href="portfolio.html"><button class="button2 button"><b>Me conheça melhor!</b></button></a>
+                    </div>
+                </div>
+
+
+                </div>
+        </div>
+    </div>
+<br>
+    <a id="theme-toggle" class="theme-toggle-button"><img src="imagens/icons8-sol-50.png" alt=""></a>
+
+
+    <script>
+        // Função genérica para carrosséis
+        function initializeCarousel(carouselId, slideClass, intervalTime) {
+            const carouselElement = document.getElementById(carouselId);
+            if (!carouselElement) {
+                console.error(`Carrossel com ID "${carouselId}" não encontrado.`);
+                return;
+            }
+            const slides = carouselElement.querySelectorAll(`.${slideClass}`);
+            let currentIndex = 0;
+
+            function showNextSlide() {
+                slides[currentIndex].classList.remove('active');
+                currentIndex = (currentIndex + 1) % slides.length;
+                slides[currentIndex].classList.add('active');
+            }
+
+            // Inicia o primeiro slide como ativo
+            if (slides.length > 0) {
+                slides[currentIndex].classList.add('active');
+            }
+
+            setInterval(showNextSlide, intervalTime);
+        }
+
+        // Inicializa o carrossel principal
+        initializeCarousel('mainCarrossel', 'slide', 3000); // 3 segundos
+
+        // Inicializa o carrossel secundário
+        initializeCarousel('secondaryCarrossel', 'slide-secundario', 4000); // 4 segundos
+
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+        });
+    </script>
+
+</body>
+</html>

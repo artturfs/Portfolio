@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artur Fernandes - Portfólio de Destaque</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+
+    <main>
+        <div class="hero-section">
+            <div class="hero">
+                <h1 class="main-title">FULLSTACK <span>DEVELOPER</span></h1>
+            </div>
+        </div>
+    </main>
+    
+    <div class="sla">
+        espaço
+    </div>
+
+
+    <a id="theme-toggle" class="theme-toggle-button"><img src="imagens/icons8-sol-50.png" alt="Alternar Tema"></a>
+
+    <script>
+        // Lógica para o tema claro/escuro, mantendo a consistência e persistência
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Carregar o tema salvo no localStorage ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'light-mode') {
+                body.classList.add('light-mode');
+            }
+        });
+
+        // Salvar o tema ao alternar
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            if (body.classList.contains('light-mode')) {
+                localStorage.setItem('theme', 'light-mode');
+            } else {
+                localStorage.removeItem('theme'); // Remove se voltar para dark-mode (padrão)
+            }
+        });
+
+        // Observador de Interseção para Animações
+        const animateElements = document.querySelectorAll(
+            '.animate-fade-in, .animate-slide-up, .animate-pop-in, ' +
+            '.animate-fade-in-left, .animate-fade-in-right, ' +
+            '.animate-fade-in-item, .animate-fade-in-card'
+        );
+
+        const observerOptions = {
+            root: null, // viewport
+            rootMargin: '0px',
+            threshold: 0.1 // 10% do elemento visível para disparar
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Para itens de grid, adicione um atraso sequencial
+                    if (entry.target.classList.contains('animate-fade-in-item')) {
+                        const index = Array.from(entry.target.parentNode.children).indexOf(entry.target);
+                        entry.target.style.animationDelay = `${index * 0.1}s`; // Atraso de 0.1s entre itens
+                    }
+                    observer.unobserve(entry.target); // Deixa de observar depois de animar
+                }
+            });
+        }, observerOptions);
+
+        animateElements.forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+
+</body>
+</html>
